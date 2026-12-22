@@ -207,9 +207,9 @@ export default function SignUp() {
               }}
             />
           </View>
-          {(formErrors?.firstName || formErrors?.lastName) && (
+          {(formErrors?.lastName || formErrors?.lastName) && (
             <Text className="text-red-500 text-sm mb-2">
-              {formErrors?.firstName?.message || formErrors?.lastName?.message}
+              {formErrors?.lastName?.message || formErrors?.lastName?.message}
             </Text>
           )}
 
