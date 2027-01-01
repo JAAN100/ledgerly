@@ -1,9 +1,9 @@
 import { Text, View } from "react-native";
 
-export default function Assistance() {
+export default function Assistant() {
   return (
     <View>
-      <Text>assisstance</Text>
+      <Text>assistant</Text>
     </View>
   );
 }

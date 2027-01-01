@@ -35,9 +35,9 @@ export default function TabLayout() {
           <NativeTabs.Trigger.Icon sf="plus.circle.fill" md="add_circle" />
         </NativeTabs.Trigger>
 
-        {/* Assistance */}
-        <NativeTabs.Trigger name="assistance">
-          <NativeTabs.Trigger.Label>Assistance</NativeTabs.Trigger.Label>
+        {/* Assistant */}
+        <NativeTabs.Trigger name="assistant">
+          <NativeTabs.Trigger.Label>Assistant</NativeTabs.Trigger.Label>
           <NativeTabs.Trigger.Icon sf="headset" md="support_agent" />
         </NativeTabs.Trigger>
 
@@ -97,11 +97,11 @@ export default function TabLayout() {
         }}
       />
 
-      {/* Assistance */}
+      {/* Assistant */}
       <Tabs.Screen
-        name="assistance"
+        name="assistant"
         options={{
-          title: "Assistance",
+          title: "Assistant",
           tabBarIcon: ({ color }) => (
             <Feather name="cpu" size={23} color={color} />
           ),

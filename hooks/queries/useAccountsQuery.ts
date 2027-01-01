@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "../../lib/query/keys";
 import { getAccounts } from "../../lib/services/accounts";
 import { useSupabase } from "../useSupabase";
-export function useAccountsQueries() {
+export function useAccountsQuery() {
   const { user } = useUser();
   const supabase = useSupabase();
   return useQuery({
