@@ -1,4 +1,6 @@
 import { Feather } from "@expo/vector-icons";
+import { format, parseISO } from "date-fns";
+import { memo } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import Swipeable from "react-native-gesture-handler/ReanimatedSwipeable";
 import { getCategoryConfig } from "../constants/categories";
@@ -12,12 +14,14 @@ const INPUT_METHOD_ICON: Record<
   RECEIPT_SCAN: "camera",
   VOICE: "mic",
 };
-function TransactionRow({
+const TransactionRow = memo(function TransactionRow({
   tx,
   onDelete,
+  showDate = false,
 }: {
   tx: Transaction;
-  onDelete?: () => void;
+  onDelete?: (tx: Transaction) => void;
+  showDate?: boolean;
 }) {
   const config = getCategoryConfig(tx.category);
   const isIncome = tx.type === "INCOME";
@@ -39,6 +43,7 @@ function TransactionRow({
         >
           {tx.description || config.label}
         </Text>
+
         <View className="flex-row items-center gap-1.5 mt-0.5">
           <Feather
             name={INPUT_METHOD_ICON[tx.input_method]}
@@ -63,6 +68,11 @@ function TransactionRow({
             </View>
           )}
         </View>
+        {showDate && (
+          <Text className="text-brand-text-secondary text-xs mt-0.5">
+            {format(parseISO(tx.date), "MMM d, yyyy")}
+          </Text>
+        )}
       </View>
       <Text
         className={`text-sm font-medium ${
@@ -86,7 +96,7 @@ function TransactionRow({
         overshootRight={false}
         renderRightActions={() => (
           <TouchableOpacity
-            onPress={onDelete}
+            onPress={() => onDelete(tx)}
             className="bg-brand-coral rounded-2xl ml-2 w-16 items-center justify-center"
             style={{
               borderRadius: 12,
@@ -95,16 +105,15 @@ function TransactionRow({
               marginLeft: 8,
             }}
           >
-            {" "}
             <Feather name="trash-2" size={20} color="#fff" />
           </TouchableOpacity>
         )}
       >
         {row}
-      </Swipeable>{" "}
+      </Swipeable>
     </View>
   );
-}
+});
 
 export { TransactionRow };
 

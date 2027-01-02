@@ -1,13 +1,13 @@
 import { SupabaseClient } from "@supabase/supabase-js";
 import { CategoryKey } from "../../constants/categories";
-export type TansactionType = "INCOME" | "EXPENSE";
+export type TransactionType = "INCOME" | "EXPENSE";
 export type InputMethod = "MANUAL" | "RECEIPT_SCAN" | "VOICE";
 
 export type Transaction = {
   id: string;
   user_id: string;
   account_id: string;
-  type: TansactionType;
+  type: TransactionType;
   amount: number;
   category: CategoryKey;
   description: string | null;
@@ -22,7 +22,7 @@ export type Transaction = {
 };
 
 export type TransactionFilters = {
-  type?: TansactionType | null;
+  type?: TransactionType | null;
   accountId?: string | null;
 };
 
@@ -44,4 +44,40 @@ export async function getTransactions(
     throw error;
   }
   return data as Transaction[];
+}
+
+export async function deleteTransaction(
+  supabase: SupabaseClient,
+  transactionId: string,
+  accountId: string,
+  amount: number,
+  type: TransactionType,
+) {
+  const { error: deleteError } = await supabase
+    .from("transactions")
+    .delete()
+    .eq("id", transactionId);
+  if (deleteError) {
+    throw deleteError;
+  }
+
+  const { data: accountData, error: accountError } = await supabase
+    .from("accounts")
+    .select("balance")
+    .eq("id", accountId)
+    .single();
+  if (accountError) {
+    throw accountError;
+  }
+
+  const delta = type === "INCOME" ? -amount : amount;
+
+  const { error: balanceError } = await supabase
+    .from("accounts")
+    .update({ balance: accountData.balance + delta })
+    .eq("id", accountId);
+  if (balanceError) {
+    throw balanceError;
+  }
+  return { error: null };
 }
